@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>🌟 小小英语探险家</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<!-- High-quality emoji images (Twemoji) -->
-<script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
 <style>
 :root{
   --a1:#667eea;--a2:#764ba2;
@@ -131,20 +129,17 @@ body{
   transform:translateY(-8px) scale(1.04);
   box-shadow:var(--sh2);border-color:var(--a1);
 }
-/* Twemoji img inside emoji container */
 .wc-emoji{
+  font-size:3.6rem;line-height:1;
   display:flex;align-items:center;justify-content:center;
-  min-height:80px;margin-bottom:10px;
+  min-height:72px;margin-bottom:10px;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.13));
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .25s;
 }
-.wc-emoji img.emoji{
-  width:80px!important;height:80px!important;display:block!important;
-  filter:drop-shadow(0 4px 10px rgba(0,0,0,.18));
-  transition:transform .4s cubic-bezier(.34,1.56,.64,1),filter .3s;
-}
-.word-card:hover .wc-emoji img.emoji,
-.word-card.playing .wc-emoji img.emoji{
+.word-card:hover .wc-emoji,
+.word-card.playing .wc-emoji{
   transform:scale(1.22) rotate(-8deg);
-  filter:drop-shadow(0 8px 18px rgba(0,0,0,.25)) brightness(1.06) saturate(1.2);
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.22));
 }
 .wc-en{font-family:'Fredoka One',cursive;font-size:1.15rem;color:#333;display:block;margin-bottom:2px}
 .wc-cn{font-size:.72rem;color:#aaa;display:block;margin-bottom:4px}
@@ -181,26 +176,27 @@ body{
 }
 .sm-overlay.open .sm-box{transform:scale(1)}
 .sm-emoji{
+  font-size:5rem;line-height:1;
   display:flex;align-items:center;justify-content:center;
-  min-height:90px;margin-bottom:10px;
+  min-height:80px;margin-bottom:10px;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.18));
 }
-.sm-emoji img.emoji{width:88px!important;height:88px!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.2))}
 .sm-word{font-family:'Fredoka One',cursive;font-size:2.6rem;color:#333;letter-spacing:4px;margin-bottom:4px}
 .sm-cn{font-size:.95rem;color:#888;margin-bottom:18px}
 .sm-label{font-size:.95rem;font-weight:800;color:#555;margin-bottom:14px;line-height:1.5}
 
 /* Mic ring animation */
 .mic-ring{
-  width:80px;height:80px;border-radius:50%;
+  width:54px;height:54px;border-radius:50%;
   background:linear-gradient(135deg,var(--p1),var(--p2));
   display:flex;align-items:center;justify-content:center;
-  margin:0 auto 16px;font-size:2rem;position:relative;cursor:pointer;
-  box-shadow:0 6px 20px rgba(255,107,107,.4);
+  margin:0 auto 14px;font-size:1.4rem;position:relative;cursor:pointer;
+  box-shadow:0 4px 14px rgba(255,107,107,.4);
   transition:all .2s;
 }
 .mic-ring::before,.mic-ring::after{
-  content:'';position:absolute;inset:-8px;border-radius:50%;
-  border:3px solid rgba(255,107,107,.35);
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(255,107,107,.35);
   animation:mRing 1.4s ease-out infinite;
 }
 .mic-ring::after{animation-delay:.5s}
@@ -261,15 +257,13 @@ body{
 /* ── READ ALONG ── */
 .ra-card{background:#fff;border-radius:24px;padding:26px 22px;box-shadow:var(--sh);text-align:center}
 .ra-emoji{
+  font-size:5.5rem;line-height:1;
   display:flex;justify-content:center;align-items:center;
-  min-height:100px;margin-bottom:12px;
-}
-.ra-emoji img.emoji{
-  width:100px!important;height:100px!important;
-  filter:drop-shadow(0 6px 16px rgba(0,0,0,.2));
+  min-height:90px;margin-bottom:12px;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.15));
   transition:transform .4s cubic-bezier(.34,1.56,.64,1),filter .3s;
 }
-.ra-emoji.pop img.emoji{transform:scale(1.18) rotate(-6deg) !important;filter:drop-shadow(0 10px 24px rgba(0,0,0,.3)) brightness(1.05) saturate(1.2) !important}
+.ra-emoji.pop{transform:scale(1.18) rotate(-6deg);filter:drop-shadow(0 10px 22px rgba(0,0,0,.25));}
 .ra-word{
   font-family:'Fredoka One',cursive;font-size:3.2rem;color:#333;
   letter-spacing:5px;min-height:60px;
@@ -320,8 +314,7 @@ body{
 .qp-bar{flex:1;height:10px;background:#eee;border-radius:10px;overflow:hidden}
 .qp-fill{height:100%;background:linear-gradient(90deg,var(--p1),var(--y1));border-radius:10px;transition:width .5s}
 .qp-score{font-weight:800;font-size:.9rem;color:#555;white-space:nowrap}
-.q-emoji{display:flex;justify-content:center;align-items:center;min-height:90px;margin-bottom:10px}
-.q-emoji img.emoji{width:88px!important;height:88px!important;filter:drop-shadow(0 4px 12px rgba(0,0,0,.18))}
+.q-emoji{font-size:5rem;line-height:1;display:flex;justify-content:center;align-items:center;min-height:80px;margin-bottom:10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.15))}
 .q-prompt{font-family:'Fredoka One',cursive;font-size:1.2rem;color:#555;margin-bottom:6px}
 .q-hint{font-size:.8rem;color:#bbb;margin-bottom:16px}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
@@ -330,7 +323,7 @@ body{
   font-family:'Fredoka One',cursive;font-size:1.05rem;
   transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;
 }
-.choice img.emoji{width:48px!important;height:48px!important}
+.choice .q-emoji{font-size:2.8rem;min-height:44px}
 .choice:hover{border-color:var(--a1);background:#f5f0ff;transform:scale(1.04)}
 .choice.correct{background:#d4f5e9;border-color:#2ecc71;color:#27ae60;animation:cPop .4s ease}
 .choice.wrong  {background:#ffe5e5;border-color:#e74c3c;color:#c0392b;animation:cShake .4s ease}
@@ -710,17 +703,6 @@ let smTarget = '', smEmoji$ = '', smCn$ = '';
 let listenCallback = null;
 
 // ══════════════════════════════════════════
-//  TWEMOJI
-// ══════════════════════════════════════════
-function tw(el){
-  if(!window.twemoji) return;
-  twemoji.parse(el,{
-    folder:'svg',ext:'.svg',
-    base:'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/'
-  });
-}
-
-// ══════════════════════════════════════════
 //  WEB AUDIO SOUND EFFECTS
 // ══════════════════════════════════════════
 let actx = null;
@@ -817,14 +799,46 @@ function spawnFlyingStar(n, x, y){
 }
 
 // ══════════════════════════════════════════
-//  TTS
+//  TTS — young energetic American female
 // ══════════════════════════════════════════
+let _voice = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return null;
+  // Priority: best natural female US voices
+  const prefs = [
+    'Google US English',
+    'Samantha',
+    'Karen',
+    'Aria',
+    'Microsoft Aria Online (Natural) - English (United States)',
+    'Microsoft Zira - English (United States)',
+    'Alex',
+  ];
+  for(const name of prefs){
+    const v = vs.find(v=>v.name===name);
+    if(v){ _voice=v; return v; }
+  }
+  // Fallback: any en-US voice
+  const v = vs.find(v=>v.lang==='en-US') || vs.find(v=>v.lang.startsWith('en'));
+  if(v) _voice=v;
+  return _voice;
+}
+// Load voices (async on some browsers)
+if(window.speechSynthesis){
+  speechSynthesis.addEventListener('voiceschanged',()=>{ _voice=null; pickVoice(); });
+  pickVoice();
+}
 function speak(text, cb){
   if(!window.speechSynthesis){ if(cb) cb(); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang='en-US'; u.rate=0.72; u.pitch=1.15;
-  if(cb) u.onend=cb;
+  u.lang  = 'en-US';
+  u.rate  = 0.88;   // energetic, not too slow
+  u.pitch = 1.3;    // bright, youthful
+  const v = _voice || pickVoice();
+  if(v) u.voice = v;
+  if(cb) u.onend = cb;
   speechSynthesis.speak(u);
 }
 
@@ -873,7 +887,6 @@ function openSM(word, cn, emoji){
   // Render emoji
   const ec = document.getElementById('smEmoji');
   ec.innerHTML = emoji;
-  tw(ec);
 
   document.getElementById('smLabel').innerHTML = '🔊 Listen first!<br>先听一遍，再大声说出来！';
   updateMicUI('idle');
@@ -1046,7 +1059,6 @@ function renderWords(cat){
       </div>
     </div>
   `).join('');
-  tw(grid);
 }
 
 function listenWord(ev, cat, i){
@@ -1115,7 +1127,7 @@ function playAll(){
 function updateRA(){
   const w = ALL_WORDS[raIdx];
   const ee = document.getElementById('raEmoji');
-  ee.innerHTML = w.e; tw(ee);
+  ee.innerHTML = w.e;
   ee.classList.remove('pop');
   document.getElementById('raCn').textContent = w.cn;
   document.getElementById('raEx').textContent = '"'+w.ex+'"';
@@ -1227,7 +1239,7 @@ function nextQ(){
       <div class="choices">
         ${opts.map(o=>`<button class="choice" data-ans="${o.en}" onclick="checkQ(this,event)"><div class="q-emoji" style="min-height:60px">${o.e}</div></button>`).join('')}
       </div>`;
-    tw(area);
+
     setTimeout(()=>speak(qWord.en),300);
   } else {
     area.innerHTML=`
@@ -1241,7 +1253,7 @@ function nextQ(){
       <div class="choices">
         ${opts.map(o=>`<button class="choice" data-ans="${o.en}" onclick="checkQ(this,event)">${o.en}</button>`).join('')}
       </div>`;
-    tw(area);
+
     setTimeout(()=>speak(qWord.en),200);
   }
 }
